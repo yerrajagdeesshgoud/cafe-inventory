@@ -1,0 +1,16 @@
+# Warmup.java Output
+
+```text
+7 5.0 -126
+Two
+Three
+```
+
+## Why it prints this
+
+- `(int) 7.9` makes `a = 7`. Java cuts off the `.9`; it does not round up.
+- `double d = x` makes `d = 5.0`. Java widens the small integer `5` into a number with a decimal point.
+- `byte b = (byte) n` turns `130` into `-126`. A byte can only hold `-128` through `127`, so `130` wraps around:
+  `130 - 256 = -126`.
+- `System.out.println(a + " " + d + " " + b)` prints `7 5.0 -126` on one line.
+- The switch has no `break` statements. Since `day` is `2`, Java prints `Two`, then continues into `case 3` and prints `Three`.
